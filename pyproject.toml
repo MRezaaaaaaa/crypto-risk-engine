@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crypto-risk-engine"
+version = "0.1.0"
+description = "Monte Carlo and GARCH-based crypto portfolio risk engine with VaR/CVaR analytics"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy",
+  "pandas",
+  "matplotlib",
+  "seaborn",
+  "click",
+  "pyyaml",
+  "pydantic>=2",
+  "requests",
+  "arch",
+  "scipy",
+  "cvxpy",
+  "statsmodels",
+]
+
+[project.scripts]
+btc-mc = "btc_mc.cli:cli"
+
+[tool.setuptools.packages.find]
+include = ["btc_mc*"]

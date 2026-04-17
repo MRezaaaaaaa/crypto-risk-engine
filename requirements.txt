@@ -1,0 +1,12 @@
+numpy
+pandas
+matplotlib
+seaborn
+click
+pyyaml
+pydantic>=2
+requests
+arch
+scipy
+cvxpy
+statsmodels

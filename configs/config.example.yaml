@@ -1,0 +1,54 @@
+data_source: binance
+symbol: BTCUSDT
+interval: 1d
+timezone: UTC
+price_field: close
+
+date_range:
+  lookback_days: 365
+
+io:
+  input_mode: api
+  input_format: json
+  output_format: json
+
+mc:
+  model: garch
+  simulation_method: monte_carlo
+  forecast_days: 30
+  num_paths: 1000
+  random_seed: 42
+  use_log_returns: true
+  percentiles: [0.05, 0.25, 0.5, 0.75, 0.95]
+  simulation_interval: 1d
+
+garch:
+  p: 1
+  q: 1
+  dist: normal
+  min_data_points: 60
+  forecast_horizon: 30
+
+portfolio:
+  return_method: horizon
+  return_type: log
+  confidence_levels: [0.90, 0.95, 0.99]
+  optimization_alpha: 0.95
+  target_return: 0.10
+  cvar_limit: -0.15
+  add_cash: true
+  risk_free_rate: 0.04
+  output_format: json
+  num_frontier_points: 20
+  bounds:
+    min: 0.0
+    max: 1.0
+
+validation:
+  data_source: binance
+  date_range:
+    start_date: '2025-01-01'
+    end_date: '2025-03-01'
+  time_anchor: close
+  price_field: close
+  interval: 1d
